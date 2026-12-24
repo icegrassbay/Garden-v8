@@ -1,0 +1,14 @@
+dist/
+site.tar.gz
+game.mjs
+change.cjs
+paint.cjs
+check.mjs
+Online.cmd
+Readme.txt
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+  

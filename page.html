@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>花园守卫队 · 蜂蜜小径</title><style>
+*{box-sizing:border-box;touch-action:manipulation}body{margin:0;background:radial-gradient(ellipse,#47894a,#154937 78%,#0b342d);color:#fff8da;font:900 16px "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;user-select:none}#leaves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{width:min(96vw,128dvh,1240px);position:relative;container-type:inline-size;padding:1cqw 0}
+header,footer,.row,button,.stat{display:flex;align-items:center;justify-content:center;gap:.7cqw}
+header,footer{justify-content:space-between}
+header{padding:0 .2cqw 1.4cqw}
+button,.stat{font:inherit;font-size:1.65cqw;color:#66380f;cursor:pointer;border:.28cqw solid #58371e;background:linear-gradient(#fff3ad,#ffbc38);border-radius:1.5cqw;padding:0 1.1cqw;height:4.8cqw;box-shadow:inset 0 .32cqw #ffffff80,0 .36cqw #81421f,0 .55cqw #08281d66;white-space:nowrap}
+button:hover{filter:brightness(1.09)}button:active{transform:translateY(.25cqw)}button:disabled{filter:grayscale(.62);cursor:default}
+.stat{cursor:auto;background:#133d2de6;border-color:#639050;color:white;box-shadow:inset 0 .25cqw #123525;height:4.1cqw;font-size:2cqw;border-radius:3cqw;min-width:9cqw}
+.stat small{font-size:1.32cqw;color:#d3eba9}.stat b{font-size:1.4cqw;color:#ffefb0}
+h1{margin:0;font-size:3.25cqw;letter-spacing:.12cqw;color:#ffe877;-webkit-text-stroke:.5cqw #543320;paint-order:stroke fill;text-shadow:0 .39cqw #814318;transform:rotate(-3deg)}
+#logo{width:6.4cqw;margin-right:-.8cqw}svg{width:2.4cqw;height:2.4cqw;fill:currentColor}
+#field{width:100%;display:block;border-radius:2cqw;border:.48cqw solid #ffce77;box-shadow:0 0 0 .34cqw #56361e,0 .68cqw #914f27,0 1.05cqw #4c321c,0 1.6cqw 2cqw #08251988;cursor:pointer}
+footer{margin-top:2cqw;gap:.8cqw}
+#cards{display:flex;gap:.75cqw;flex:1;min-width:0}
+.card{flex:1;min-width:0;background:linear-gradient(#fffbdc,#ffdfa0);height:7.6cqw;line-height:1.22;padding:0 .5cqw;gap:.3cqw;justify-content:flex-start;text-align:left;font-size:1.45cqw}
+.card canvas{width:5.9cqw;flex-shrink:0}.card small{display:block;font-size:1.08cqw;color:#985d2f}.cost{display:flex;align-items:center;font-size:1.3cqw;gap:.3cqw}.coin{display:inline-block;width:1.48cqw;height:1.48cqw;border:.16cqw solid #b66914;border-radius:50%;background:radial-gradient(#f1a016 39%,#ffe767 42%);box-shadow:inset 0 .14cqw white}
+.stat .coin{width:2.5cqw;height:2.5cqw}
+.selected{outline:.38cqw solid #fff77e;transform:translateY(-.45cqw);background:#fff9ba}
+#go,#invite,.green{color:white;background:linear-gradient(#a6e949,#48ad2b);border-color:#35491b;box-shadow:inset 0 .35cqw #ffffff65,0 .4cqw #286525,0 .64cqw #153c22;text-shadow:0 .18cqw #306622}
+#invite{background:linear-gradient(#65d8ff,#2488dc);border-color:#153c56;text-shadow:0 .18cqw #20619d;box-shadow:inset 0 .3cqw #ffffff65,0 .4cqw #165883}
+#picker{background:linear-gradient(#ff9ee0,#c951b8);color:white;border-color:#5a1f52;text-shadow:0 .16cqw #6e2262;box-shadow:inset 0 .3cqw #ffffff65,0 .36cqw #7c2a70;height:6.1cqw;padding:0 1.2cqw;font-size:1.55cqw}
+#go{height:7.6cqw;font-size:2.1cqw;min-width:15.5cqw}
+#help,#shuffle{height:6.1cqw;width:5cqw;font-size:2.4cqw;padding:0}
+#hint{text-align:center;margin-top:1.2cqw;font-size:1.4cqw;color:#edffc7;text-shadow:0 .15cqw #153d27;min-height:2cqw}
+#shade{position:fixed;inset:0;background:#082a2099;display:grid;place-items:center;z-index:5}
+#shade[hidden]{display:none}article{font-size:clamp(14px,1.5vw,19px);color:#623818;border:5px solid #8c502b;box-shadow:inset 0 0 0 4px #ffcc72,0 6px #4e301b;border-radius:25px;background:#fff2c8;text-align:center;width:min(92vw,520px);max-height:92dvh;overflow:auto;padding:22px;line-height:1.65}
+article.wide{width:min(95vw,760px);padding:18px 20px}
+article h2{margin:0 0 8px}article p{margin:8px 0 14px}article button{font-size:16px;padding:10px 15px;height:auto;border:2px solid #693814;border-radius:13px;margin:5px;display:inline-flex}input{width:100%;padding:12px;font-size:16px;border-radius:10px;border:2px solid #d49c4b}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px;text-align:left}
+.pitem{position:relative;display:flex;align-items:center;gap:6px;padding:6px 8px;border:2.5px solid #b5773c;border-radius:14px;background:linear-gradient(#fffdf0,#ffe7ab);cursor:pointer;box-shadow:0 3px #9e612844;transition:transform .1s}
+.pitem:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.pitem.on{border-color:#3a9e23;background:linear-gradient(#f2ffcf,#c4f482);box-shadow:0 0 0 2px #7fe038,0 3px #2e781c55}
+.pitem canvas{width:52px;height:52px;flex-shrink:0}
+.pitem .pi{min-width:0;line-height:1.25}
+.pitem .pn{font-size:14px;color:#542c11;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitem .pt{font-size:12px;color:#915524;display:block}
+.pitem .pc{font-size:12px;color:#b45c10;font-weight:900}
+.pitem .tag-new{position:absolute;top:-6px;right:-4px;background:#ff4b6e;color:#fff;font-size:11px;padding:1px 6px;border-radius:9px;border:1.5px solid #fff;box-shadow:0 2px #0003}
+.pdesc{background:#ffebb2;border:2px solid #d89b44;border-radius:12px;padding:8px 12px;font-size:14px;color:#623513;margin-bottom:8px;text-align:left;min-height:44px}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pitem canvas{width:44px;height:44px}}
+@media(orientation:portrait){main{width:98vw}#hint{font-size:2.6cqw}footer{flex-wrap:wrap;justify-content:center;gap:1.8cqw}#cards{min-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw}.card{font-size:2.9cqw;height:13.5cqw;padding:0 1.4cqw}.card canvas{width:11cqw}.card small,.cost{font-size:2.2cqw}#go{height:10cqw;font-size:3.8cqw;width:44%}#picker{height:10cqw;font-size:3.2cqw;padding:0 3cqw}#shuffle,#help{width:10cqw;height:10cqw;font-size:4.6cqw}header{flex-wrap:wrap;gap:2cqw}header button,.stat{height:8cqw;font-size:3.4cqw}h1{font-size:5cqw}#logo{width:10cqw}.stat small,.stat b{font-size:2.5cqw}header>.row:last-child{width:100%}svg{width:4.5cqw;height:4.5cqw}}
+
+#board{position:relative}
+#menu:not([hidden]){position:absolute;z-index:3;display:flex;gap:.45cqw;padding:.6cqw;background:#533719dc;border:.24cqw solid #ffdb78;border-radius:2cqw;box-shadow:0 .5cqw 1cqw #26321377}
+#menu button{height:9.6cqw;width:8.4cqw;flex-direction:column;gap:0;padding:0;background:linear-gradient(#ffffda,#ffda78);border-color:#9c5927}
+#menu canvas{width:7cqw;height:7cqw}
+#menu .cost{font-size:1.65cqw;line-height:1}
+#menu button:hover{transform:scale(1.08)}
+#field{border-color:#ffc76c}
+body{background:radial-gradient(ellipse,#9cce38,#327933 78%,#1b512d)}
+@media(orientation:portrait){#menu button{width:10cqw;height:12cqw}#menu .cost{font-size:2.5cqw}}
+
+#leaves{display:none}
+body{background:#478732 url(./garden.jpg) center/100% 100% fixed no-repeat}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse,#153b2100 30%,#16431b50 98%);pointer-events:none}
+main{padding:.8cqw 0;width:min(94vw,122dvh,1260px)}
+#field{border:.42cqw solid #ffeb91;box-shadow:0 0 0 .32cqw #814522,0 .6cqw #d17d2e,0 .93cqw #743c20,0 1.4cqw 2cqw #2342198c}
+.card{background:linear-gradient(#fffde5,#ffdf8b);border-color:#91461b}
+.card canvas,#logo{filter:drop-shadow(0 .2cqw .12cqw #562d1644)}
+.stat{border-color:#ffe899;background:linear-gradient(#563c23,#866033);box-shadow:inset 0 .25cqw #34190866,0 .24cqw #6c371d}
+#hint{display:table;margin:1.2cqw auto 0;padding:.35cqw 1.7cqw;color:#fff9d4;background:#204624ca;border-radius:3cqw}
+#go:disabled{filter:none;background:linear-gradient(#ffbb38,#ea7230);border-color:#7d391a;text-shadow:0 .18cqw #a0441c;box-shadow:0 .35cqw #a8480f}
+@media(orientation:portrait){main{width:96vw}body{background-size:auto 100%}#hint{font-size:2.45cqw}}
+</style><canvas id="leaves"></canvas><main><header><div class="row"><canvas id="logo" width="160" height="140"></canvas><h1>花园守卫队</h1></div>
+<div class="row"><div class="stat"><svg viewBox="0 0 24 24" aria-label="剩余蜂蜜"><path fill="#ffac12" stroke="#fff1a3" stroke-width="1.6" d="M12 1C10 6 4 10 4 15a8 8 0 0016 0C20 10 14 6 12 1Z"/><path d="M8 16q0 2 3 3" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg><span id="hp"></span></div><div class="stat"><i class="coin"></i><span id="gold" style="color:#ffe875"></span></div><div class="stat"><small>波次</small><span id="wave"></span><b>/ 10</b></div></div>
+<div class="row"><button id="invite"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="5"/><path d="M1 21V18a8 6 0 0116 0v3M18 5h2v3h3v2h-3v3h-2v-3h-3V8h3"/></svg>邀请好友</button><button id="sound" aria-label="音效"></button><button id="speed">1×</button><button id="pause" aria-label="暂停">Ⅱ</button></div></header>
+<div id="board"><div id="menu" hidden></div><canvas width="1680" height="960" id="field"></canvas></div>
+<footer><div id="cards"></div><button id="picker" title="查看18种炮塔图鉴与自选出战炮塔">选塔</button><button id="shuffle" title="重新抽取地图和炮塔">⟳</button><button id="help">?</button><button id="go"></button></footer><div id="hint"></div></main><div id="shade" hidden><article id="dialog"></article></div><script>/*GAME*/</script></html>
